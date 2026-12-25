@@ -1,7 +1,0 @@
-node_modules/
-.env
-music-settings.json
-music-settings.json.tmp
-music-data.json
-music-data.json.tmp
-data/

@@ -1,0 +1,7 @@
+import fs from 'node:fs';
+import {commands,categories} from './command-registry.js';
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const info='100 global slash commands across 6 categories. Each command has an embedded response; use /player for interactive controls.';
+const articles=Object.entries(categories).map(([k,v])=>'<article class="card" data-category="'+esc(k)+'"><h3>'+esc(k)+'</h3><p>'+v.length+' commands</p>'+v.map(c=>'<div data-command class="command-entry"><code>/'+c.name+'</code><p>'+esc(c.description)+'</p></div>').join('')+'</article>').join('');
+let file='public/botinfo.html',html=fs.readFileSync(file,'utf8');html=html.replace(/<main>[\s\S]*?<\/main>/,'<main><h1>Command directory</h1><p>'+info+'</p><div class="command-tools"><input id="search" aria-label="Search commands" placeholder="Search commands…"><select id="category" aria-label="Filter category"><option value="">All categories</option>'+Object.keys(categories).map(k=>'<option>'+esc(k)+'</option>').join('')+'</select></div><p id="results" role="status" aria-live="polite"></p><div class="grid">'+articles+'</div></main>');fs.writeFileSync(file,html);
+file='public/index.html';html=fs.readFileSync(file,'utf8').replace('V2.0 release candidate','V2.0.1 release candidate').replace('Authorized audio sources must be configured by the operator.','Search and supported URLs resolve through your Lavalink node. Play only audio you are authorized to use.');fs.writeFileSync(file,html);
